@@ -164,6 +164,11 @@ h1 {
   align-items: center;
 }
 
+.home-link {
+  margin: 0 0 12px;
+  padding: 8px 14px;
+}
+
 .hud {
   display: flex;
   gap: 8px;
@@ -217,6 +222,53 @@ h1 {
 
 .phone.buzz {
   animation: buzz 0.45s ease;
+}
+
+.live-call {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 18px 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(226, 91, 74, 0.14);
+  border: 1px solid rgba(226, 91, 74, 0.35);
+}
+
+.live-call strong,
+.live-call span {
+  display: block;
+}
+
+.live-call span {
+  color: #ffb3aa;
+  font-size: 0.82rem;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 0 0 rgba(226, 91, 74, 0.55);
+  animation: pulse 1.4s infinite;
+}
+
+.seen-sms {
+  text-align: left;
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+.caller-label {
+  margin: 12px 0 0;
+  color: #ffd2ad;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .ring {
@@ -325,6 +377,7 @@ h1 {
   .btn.pulse,
   .phone.buzz,
   .ring,
+  .live-dot,
   .toast.show {
     animation: none;
   }
@@ -567,6 +620,17 @@ h1 {
   color: var(--text);
 }
 
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.feedback-actions .btn.ghost {
+  margin-left: 0;
+}
+
 .results-score {
   font-size: 2rem;
   color: var(--text);
@@ -595,7 +659,9 @@ h1 {
   }
 
   .landing-actions .btn.ghost,
-  .call-actions .btn.ghost {
+  .call-actions .btn.ghost,
+  .game-top .btn.ghost,
+  .feedback-actions .btn.ghost {
     margin: 0;
   }
 
