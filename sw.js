@@ -1,17 +1,21 @@
 /* Copyright (c) 2027 KayalDev. All rights reserved. */
-const CACHE = "momo-check-v4";
+const CACHE = "momo-check-v5";
 const ASSETS = [
   "./",
   "./index.html",
-  "./css/styles.css",
-  "./js/scenarios.js",
-  "./js/game.js",
+  "./css/styles.css?v=5",
+  "./js/scenarios.js?v=5",
+  "./js/game.js?v=5",
   "./assets/logo.png",
   "./manifest.webmanifest",
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(
+    caches.open(CACHE).then((cache) =>
+      cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" })))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -26,7 +30,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
