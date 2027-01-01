@@ -18,7 +18,9 @@ Then visit `http://localhost:8080`.
 
 ## Demo hosting
 
-This project is a static site. GitHub Pages can host the demo from the `main` branch root.
+Live demo: https://pakayal.github.io/kayaldev-games/
+
+This project is a static site. GitHub Pages hosts the demo from the `main` branch root.
 
 ## What the game teaches
 
