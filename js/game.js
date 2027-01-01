@@ -1,3 +1,4 @@
+/* Copyright (c) 2027 KayalDev. All rights reserved. */
 (() => {
   const START_BALANCE = 420;
   const scenarios = window.MOMO_SCENARIOS;
