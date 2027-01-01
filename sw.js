@@ -1,5 +1,5 @@
 /* Copyright (c) 2027 KayalDev. All rights reserved. */
-const CACHE = "momo-check-v3";
+const CACHE = "momo-check-v4";
 const ASSETS = [
   "./",
   "./index.html",

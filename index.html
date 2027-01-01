@@ -24,34 +24,49 @@
     <main id="app">
       <section id="landing" class="screen landing">
         <img class="logo" src="./assets/logo.png" alt="KayalDev" />
-        <p class="eyebrow">KayalDev Games</p>
+        <p class="eyebrow">KayalDev Games · Accra night run</p>
         <h1>MoMo Check</h1>
         <p class="lede">
-          Learn cybersecurity through play. Practise safe mobile money decisions in situations that feel like everyday Ghana, with no real money at risk.
+          Your phone is about to light up. Fake alerts, crying callers, and “customer care” will try to rush you. Keep the wallet safe.
         </p>
+        <div class="mission-card">
+          <p class="mission-label">Today’s wallet</p>
+          <strong>GH¢420.00</strong>
+          <p>8 incoming threats · protect the money · no real cash at risk</p>
+        </div>
         <ul class="rules">
           <li>An SMS can be faked. Your real wallet balance cannot.</li>
           <li>Never share a PIN or a verification code.</li>
           <li>If money arrives by mistake, let the network reverse it.</li>
         </ul>
-        <button id="start-btn" class="btn primary" type="button">Play MoMo Check</button>
-        <p class="fineprint">8 short scenarios · about 8 minutes · works on a phone</p>
+        <div class="landing-actions">
+          <button id="start-btn" class="btn primary pulse" type="button">Start the run</button>
+          <button id="sound-btn" class="btn ghost" type="button" aria-pressed="true">Sound on</button>
+        </div>
+        <p class="fineprint">About 8 minutes · works on a phone · headphones optional</p>
       </section>
 
       <section id="game" class="screen game hidden" aria-live="polite">
         <header class="game-top">
           <div>
-            <p class="eyebrow" id="scenario-count">Scenario 1 of 8</p>
+            <p class="eyebrow" id="scenario-count">Threat 1 of 8</p>
             <h2 id="scenario-title">A message arrives</h2>
+            <p class="scene-meta" id="scene-meta">Morning · Trotro stop</p>
           </div>
-          <div class="score-pill" id="score-pill">Score 0</div>
+          <div class="hud">
+            <div class="score-pill" id="score-pill">Score 0</div>
+            <div class="streak-pill" id="streak-pill">Streak 0</div>
+          </div>
         </header>
+
+        <div class="progress" id="progress" aria-hidden="true"></div>
 
         <div class="phone" id="phone">
           <div class="phone-status">
             <span id="clock">9:41</span>
-            <span>Training SIM</span>
+            <span id="phone-state">Training SIM</span>
           </div>
+          <div id="toast" class="toast hidden"></div>
 
           <div id="phone-home" class="phone-view">
             <p class="wallet-mini">Wallet balance <strong id="home-balance">GH¢420.00</strong></p>
@@ -102,6 +117,7 @@
         </div>
 
         <div class="decision" id="decision">
+          <p class="pressure" id="pressure">The caller is waiting. Check first, then decide.</p>
           <p id="decision-prompt">Check the phone, then choose what you would do.</p>
           <div class="choice-list" id="choice-list"></div>
         </div>
@@ -110,19 +126,30 @@
       <section id="feedback" class="screen feedback hidden">
         <p class="eyebrow" id="feedback-kicker">Safe move</p>
         <h2 id="feedback-title">You kept the money.</h2>
+        <p class="points-burst" id="points-burst">+10</p>
         <p id="feedback-body"></p>
         <p class="habit" id="feedback-habit"></p>
-        <button id="next-btn" class="btn primary" type="button">Next scenario</button>
+        <button id="next-btn" class="btn primary" type="button">Next threat</button>
       </section>
 
       <section id="results" class="screen results hidden">
         <img class="logo small" src="./assets/logo.png" alt="KayalDev" />
-        <p class="eyebrow">MoMo Check complete</p>
+        <p class="eyebrow">Run complete</p>
         <h2 id="results-rank">Wallet Guard</h2>
         <p class="results-score" id="results-score">0 / 80</p>
+        <div class="result-stats">
+          <div>
+            <span>Best streak</span>
+            <strong id="results-streak">0</strong>
+          </div>
+          <div>
+            <span>Threats stopped</span>
+            <strong id="results-stopped">0 / 8</strong>
+          </div>
+        </div>
         <p id="results-body"></p>
         <ul class="rules" id="results-habits"></ul>
-        <button id="replay-btn" class="btn primary" type="button">Play again</button>
+        <button id="replay-btn" class="btn primary" type="button">Run it again</button>
         <button id="home-btn" class="btn ghost" type="button">Back to start</button>
       </section>
     </main>
