@@ -1,3 +1,4 @@
+/* Copyright (c) 2027 KayalDev. All rights reserved. */
 window.MOMO_SCENARIOS = [
   {
     id: "fake-school-fees",

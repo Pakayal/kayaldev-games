@@ -1,3 +1,4 @@
+/* Copyright (c) 2027 KayalDev. All rights reserved. */
 :root {
   --bg: #05070d;
   --bg-soft: #0c1220;
@@ -362,6 +363,18 @@ h1 {
   font-size: 2rem;
   color: var(--text);
   margin: 0 0 12px;
+}
+
+.site-footer {
+  width: min(720px, calc(100% - 28px));
+  margin: 28px auto 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
 }
 
 @media (max-width: 640px) {
