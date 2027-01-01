@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <meta
+      name="description"
+      content="MoMo Check is a KayalDev training game. Practise safe mobile money decisions in Ghana, without real-world risk."
+    />
+    <title>MoMo Check · KayalDev Games</title>
+    <link rel="icon" href="./assets/logo.png" />
+    <link rel="apple-touch-icon" href="./assets/logo.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="sim-banner" role="note">
+      Training simulation. This is not a real wallet, and it is not connected to any mobile money service.
+    </div>
+
+    <main id="app">
+      <section id="landing" class="screen landing">
+        <img class="logo" src="./assets/logo.png" alt="KayalDev" />
+        <p class="eyebrow">KayalDev Games</p>
+        <h1>MoMo Check</h1>
+        <p class="lede">
+          Learn cybersecurity through play. Practise safe mobile money decisions in situations that feel like everyday Ghana, with no real money at risk.
+        </p>
+        <ul class="rules">
+          <li>An SMS can be faked. Your real wallet balance cannot.</li>
+          <li>Never share a PIN or a verification code.</li>
+          <li>If money arrives by mistake, let the network reverse it.</li>
+        </ul>
+        <button id="start-btn" class="btn primary" type="button">Play MoMo Check</button>
+        <p class="fineprint">8 short scenarios · about 8 minutes · works on a phone</p>
+      </section>
+
+      <section id="game" class="screen game hidden" aria-live="polite">
+        <header class="game-top">
+          <div>
+            <p class="eyebrow" id="scenario-count">Scenario 1 of 8</p>
+            <h2 id="scenario-title">A message arrives</h2>
+          </div>
+          <div class="score-pill" id="score-pill">Score 0</div>
+        </header>
+
+        <div class="phone" id="phone">
+          <div class="phone-status">
+            <span id="clock">9:41</span>
+            <span>Training SIM</span>
+          </div>
+
+          <div id="phone-home" class="phone-view">
+            <p class="wallet-mini">Wallet balance <strong id="home-balance">GH¢420.00</strong></p>
+            <div class="app-grid">
+              <button class="app-tile" type="button" data-open="messages">
+                <span class="app-icon messages">SMS</span>
+                <span>Messages</span>
+                <span class="badge hidden" id="sms-badge">1</span>
+              </button>
+              <button class="app-tile" type="button" data-open="wallet">
+                <span class="app-icon wallet">₵</span>
+                <span>Wallet</span>
+              </button>
+              <button class="app-tile" type="button" data-open="call" id="call-tile">
+                <span class="app-icon call">Call</span>
+                <span>Phone</span>
+                <span class="badge hidden" id="call-badge">1</span>
+              </button>
+            </div>
+            <div id="home-alert" class="home-alert hidden"></div>
+          </div>
+
+          <div id="phone-messages" class="phone-view hidden">
+            <div class="view-head">
+              <button class="back-btn" type="button" data-open="home">Back</button>
+              <h3>Messages</h3>
+            </div>
+            <article class="sms-card" id="sms-card"></article>
+          </div>
+
+          <div id="phone-wallet" class="phone-view hidden">
+            <div class="view-head">
+              <button class="back-btn" type="button" data-open="home">Back</button>
+              <h3>Wallet</h3>
+            </div>
+            <div class="wallet-card">
+              <p>Available balance</p>
+              <strong id="wallet-balance">GH¢420.00</strong>
+              <p class="wallet-note">This is your real training balance. Trust this, not a forwarded SMS.</p>
+            </div>
+            <h4>Recent activity</h4>
+            <ul class="tx-list" id="tx-list"></ul>
+          </div>
+
+          <div id="phone-call" class="phone-view hidden">
+            <div class="call-screen" id="call-screen"></div>
+          </div>
+        </div>
+
+        <div class="decision" id="decision">
+          <p id="decision-prompt">Check the phone, then choose what you would do.</p>
+          <div class="choice-list" id="choice-list"></div>
+        </div>
+      </section>
+
+      <section id="feedback" class="screen feedback hidden">
+        <p class="eyebrow" id="feedback-kicker">Safe move</p>
+        <h2 id="feedback-title">You kept the money.</h2>
+        <p id="feedback-body"></p>
+        <p class="habit" id="feedback-habit"></p>
+        <button id="next-btn" class="btn primary" type="button">Next scenario</button>
+      </section>
+
+      <section id="results" class="screen results hidden">
+        <img class="logo small" src="./assets/logo.png" alt="KayalDev" />
+        <p class="eyebrow">MoMo Check complete</p>
+        <h2 id="results-rank">Wallet Guard</h2>
+        <p class="results-score" id="results-score">0 / 80</p>
+        <p id="results-body"></p>
+        <ul class="rules" id="results-habits"></ul>
+        <button id="replay-btn" class="btn primary" type="button">Play again</button>
+        <button id="home-btn" class="btn ghost" type="button">Back to start</button>
+      </section>
+    </main>
+
+    <script src="./js/scenarios.js"></script>
+    <script src="./js/game.js"></script>
+  </body>
+</html>

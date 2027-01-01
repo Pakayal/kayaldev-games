@@ -1,0 +1,16 @@
+{
+  "name": "MoMo Check · KayalDev Games",
+  "short_name": "MoMo Check",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "description": "A KayalDev training game for practising safe mobile money decisions in Ghana.",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
