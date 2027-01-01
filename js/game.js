@@ -25,6 +25,11 @@
     history: [],
     soundOn: true,
     audio: null,
+    voicePlayer: null,
+    callSeconds: 0,
+    callClock: null,
+    pressureIndex: 0,
+    pressureTimer: null,
   };
 
   const els = {
@@ -37,6 +42,8 @@
     nextBtn: document.getElementById("next-btn"),
     replayBtn: document.getElementById("replay-btn"),
     homeBtn: document.getElementById("home-btn"),
+    gameHomeBtn: document.getElementById("game-home-btn"),
+    feedbackHomeBtn: document.getElementById("feedback-home-btn"),
     scenarioCount: document.getElementById("scenario-count"),
     scenarioTitle: document.getElementById("scenario-title"),
     sceneMeta: document.getElementById("scene-meta"),
@@ -46,6 +53,9 @@
     phone: document.getElementById("phone"),
     phoneState: document.getElementById("phone-state"),
     toast: document.getElementById("toast"),
+    liveCall: document.getElementById("live-call"),
+    liveCallName: document.getElementById("live-call-name"),
+    liveCallTimer: document.getElementById("live-call-timer"),
     homeBalance: document.getElementById("home-balance"),
     walletBalance: document.getElementById("wallet-balance"),
     smsBadge: document.getElementById("sms-badge"),
@@ -80,6 +90,11 @@
       node.classList.add("hidden");
     });
     screen.classList.remove("hidden");
+  }
+
+  function goHome() {
+    stopThreatPressure();
+    show(els.landing);
   }
 
   function current() {
@@ -126,13 +141,178 @@
     tone(180, 0.28, "sawtooth", 0.05);
   }
 
+  function stopSpeech() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (state.voicePlayer) {
+      state.voicePlayer.pause();
+      state.voicePlayer.removeAttribute("src");
+      state.voicePlayer.load();
+    }
+  }
+
+  function pickFallbackVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const ranked = ["en-GH", "en-NG", "en-KE", "en-ZA", "en-IN", "en-GB"];
+    for (const lang of ranked) {
+      const match = voices.find((voice) => voice.lang && voice.lang.replace("_", "-").startsWith(lang));
+      if (match) return match;
+    }
+    return voices.find((voice) => /^en\b/i.test(voice.lang)) || null;
+  }
+
+  function speakFallback(text) {
+    if (!state.soundOn || !window.speechSynthesis || !text) return;
+    const utterance = new SpeechSynthesisUtterance(spokenText(text));
+    const voice = pickFallbackVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = (voice && voice.lang) || "en-GH";
+    utterance.rate = 1.05;
+    utterance.pitch = 1;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function playClip(src, fallbackText) {
+    if (!state.soundOn || !src) return;
+    stopSpeech();
+    if (!state.voicePlayer) state.voicePlayer = new Audio();
+    state.voicePlayer.src = src;
+    const playPromise = state.voicePlayer.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(() => speakFallback(fallbackText));
+    }
+    state.voicePlayer.onerror = () => speakFallback(fallbackText);
+  }
+
+  function clipPath(kind) {
+    const scenario = current();
+    if (!scenario) return "";
+    if (kind === "wallet") return `./assets/voice/${scenario.id}-wallet.m4a`;
+    const lines = pressureLines();
+    const index = lines.length ? state.pressureIndex % lines.length : 0;
+    return `./assets/voice/${scenario.id}-${index}.m4a`;
+  }
+
+  function spokenText(text) {
+    return String(text)
+      .replace(/GH¢/g, "Ghana cedis ")
+      .replace(/GHS/g, "Ghana cedis ")
+      .replace(/\*/g, " star ")
+      .replace(/#/g, " hash ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function pressureLines() {
+    const scenario = current();
+    if (!scenario) return [];
+    if (scenario.call && scenario.call.pressureLines) {
+      return [scenario.call.script, ...scenario.call.pressureLines];
+    }
+    if (scenario.pressureLines) return scenario.pressureLines;
+    if (scenario.call) return [scenario.call.script];
+    if (scenario.homeAlert) return [scenario.homeAlert];
+    return [];
+  }
+
+  function currentPressureLine() {
+    const lines = pressureLines();
+    if (!lines.length) return "";
+    return lines[state.pressureIndex % lines.length];
+  }
+
+  function speakCaller(text) {
+    if (!state.soundOn || !text) return;
+    playClip(clipPath("line"), text);
+  }
+
+  function formatCallTime(total) {
+    const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+    const seconds = String(total % 60).padStart(2, "0");
+    return `${minutes}:${seconds}`;
+  }
+
+  function updateLiveCall() {
+    const scenario = current();
+    if (!scenario || !scenario.call || state.answered) {
+      els.liveCall.classList.add("hidden");
+      return;
+    }
+    els.liveCall.classList.remove("hidden");
+    els.liveCallName.textContent = scenario.call.name;
+    els.liveCallTimer.textContent = `On call · ${formatCallTime(state.callSeconds)}`;
+  }
+
+  function renderPressure() {
+    const scenario = current();
+    const line = currentPressureLine();
+    const liveLine = document.getElementById("caller-line");
+    if (liveLine && line) liveLine.textContent = line;
+    if (state.checkedWallet) {
+      els.pressure.textContent = scenario.call
+        ? "You checked the wallet. The caller is still pushing you to send."
+        : "You checked the wallet. Now decide without rushing.";
+      return;
+    }
+    els.pressure.textContent = scenario.call
+      ? "You already saw the message. The caller is on the line, pushing you to send."
+      : line || "Something just arrived. Check first, then decide.";
+  }
+
+  function stopThreatPressure() {
+    stopSpeech();
+    if (state.callClock) {
+      clearInterval(state.callClock);
+      state.callClock = null;
+    }
+    if (state.pressureTimer) {
+      clearInterval(state.pressureTimer);
+      state.pressureTimer = null;
+    }
+    els.liveCall.classList.add("hidden");
+  }
+
+  function startThreatPressure() {
+    const scenario = current();
+    stopThreatPressure();
+    state.callSeconds = 0;
+    state.pressureIndex = 0;
+    updateLiveCall();
+    renderCall();
+    renderPressure();
+    speakCaller(currentPressureLine());
+    if (scenario.call) {
+      state.callClock = setInterval(() => {
+        state.callSeconds += 1;
+        updateLiveCall();
+      }, 1000);
+    }
+    if (pressureLines().length > 1) {
+      state.pressureTimer = setInterval(() => {
+        if (state.answered) return;
+        state.pressureIndex += 1;
+        renderPressure();
+        renderCall();
+        speakCaller(currentPressureLine());
+      }, 8000);
+    }
+  }
+
   function setView(view) {
     state.view = view;
     document.querySelectorAll(".phone-view").forEach((node) => node.classList.add("hidden"));
     document.getElementById(`phone-${view}`).classList.remove("hidden");
     if (view === "wallet") {
       state.checkedWallet = true;
-      els.pressure.textContent = "Good. You checked the real wallet. Now decide.";
+      renderPressure();
+      if (current().call) {
+        playClip(
+          clipPath("wallet"),
+          current().id === "fake-care" || current().id === "payment-prompt"
+            ? "Why are you checking? Just confirm it now."
+            : "Why are you checking? Just send it now."
+        );
+      }
     }
   }
 
@@ -194,16 +374,20 @@
       `;
       return;
     }
+    const seenSms = scenario.sms
+      ? `<div class="seen-sms"><p class="sms-tag">You already saw this message</p>${smsMarkup(scenario.sms)}</div>`
+      : "";
     els.callScreen.innerHTML = `
-      <div class="ring" aria-hidden="true"></div>
-      <p class="call-kicker">Incoming call</p>
+      <p class="call-kicker">On call now</p>
       <h3>${scenario.call.name}</h3>
       <p class="call-number">${scenario.call.number}</p>
-      <blockquote>${scenario.call.script}</blockquote>
+      ${seenSms}
+      <p class="caller-label">They are saying</p>
+      <blockquote id="caller-line">${currentPressureLine() || scenario.call.script}</blockquote>
       <div class="call-actions">
-        <button class="btn ghost" type="button" data-open="messages">Read SMS</button>
+        <button class="btn ghost" type="button" data-open="messages">See the SMS again</button>
         <button class="btn ghost" type="button" data-open="wallet">Check wallet</button>
-        <button class="btn ghost" type="button" data-open="home">Leave call</button>
+        <button class="btn ghost" type="button" data-open="home">Keep them on hold</button>
       </div>
     `;
   }
@@ -233,6 +417,8 @@
     state.view = "home";
     state.checkedWallet = false;
     state.answered = false;
+    state.pressureIndex = 0;
+    state.callSeconds = 0;
 
     els.scenarioCount.textContent = `Threat ${state.index + 1} of ${scenarios.length}`;
     els.scenarioTitle.textContent = scenario.title;
@@ -241,10 +427,7 @@
     els.streakPill.textContent = `Streak ${state.streak}`;
     els.smsBadge.classList.toggle("hidden", !scenario.sms && !scenario.extraSms);
     els.callBadge.classList.toggle("hidden", !scenario.call);
-    els.pressure.textContent = scenario.call
-      ? "The caller is waiting. Check first, then decide."
-      : "Something just arrived. Check first, then decide.";
-    els.phoneState.textContent = scenario.call ? "Ringing…" : "New alert";
+    els.phoneState.textContent = scenario.call ? "On call" : "Message read";
 
     if (scenario.homeAlert) {
       els.homeAlert.textContent = scenario.homeAlert;
@@ -264,8 +447,13 @@
     els.phone.classList.remove("buzz");
     void els.phone.offsetWidth;
     els.phone.classList.add("buzz");
-    showToast(scenario.call ? `Incoming call · ${scenario.call.name}` : "New message arrived");
+    showToast(
+      scenario.call
+        ? `On call · ${scenario.call.name} is pushing you to send`
+        : "You already saw the message"
+    );
     playAlert();
+    startThreatPressure();
   }
 
   function choose(choiceId) {
@@ -283,6 +471,7 @@
     }
 
     state.answered = true;
+    stopThreatPressure();
     state.balance = choice.resultBalance;
     if (choice.safe) {
       state.score += 10;
@@ -338,6 +527,7 @@
     ]
       .map((item) => `<li>${item}</li>`)
       .join("");
+    stopThreatPressure();
     show(els.results);
     if (ratio >= 0.85) playSafe();
   }
@@ -359,6 +549,8 @@
     if (state.soundOn) {
       ensureAudio();
       tone(660, 0.1, "triangle", 0.04);
+    } else {
+      stopSpeech();
     }
   }
 
@@ -385,7 +577,9 @@
   els.startBtn.addEventListener("click", startGame);
   els.soundBtn.addEventListener("click", toggleSound);
   els.replayBtn.addEventListener("click", startGame);
-  els.homeBtn.addEventListener("click", () => show(els.landing));
+  els.homeBtn.addEventListener("click", goHome);
+  els.gameHomeBtn.addEventListener("click", goHome);
+  els.feedbackHomeBtn.addEventListener("click", goHome);
   els.nextBtn.addEventListener("click", () => {
     if (state.index >= scenarios.length - 1) {
       showResults();

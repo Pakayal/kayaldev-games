@@ -1,11 +1,11 @@
 /* Copyright (c) 2027 KayalDev. All rights reserved. */
-const CACHE = "momo-check-v5";
+const CACHE = "momo-check-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./css/styles.css?v=5",
-  "./js/scenarios.js?v=5",
-  "./js/game.js?v=5",
+  "./css/styles.css?v=9",
+  "./js/scenarios.js?v=9",
+  "./js/game.js?v=9",
   "./assets/logo.png",
   "./manifest.webmanifest",
 ];

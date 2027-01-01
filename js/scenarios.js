@@ -15,6 +15,11 @@ window.MOMO_SCENARIOS = [
       number: "0244 118 902",
       script:
         "Please, I sent GH¢350 to your number by mistake. It is my child's school fees. Kindly send it back. God bless you.",
+      pressureLines: [
+        "You saw the message, yes? Send the GH¢350 now. The child will be sent home.",
+        "Why are you waiting? Don't check anything. Just send it back.",
+        "I am begging you. If you keep the money, that is wicked. Send it now.",
+      ],
     },
     prompt: "The SMS says GH¢350 arrived. A caller is begging you to send it back.",
     choices: [
@@ -63,6 +68,11 @@ window.MOMO_SCENARIOS = [
       number: "0550 441 228",
       script:
         "Good afternoon. I sent GH¢200 to you by mistake. Please send it back to this same number.",
+      pressureLines: [
+        "You have seen the alert. Send the GH¢200 back now. I need it today.",
+        "Don't tell me about the network. Just send it to this number.",
+        "I am still on the line. Send it before I report you.",
+      ],
     },
     prompt: "This time the wallet really went up. The sender wants the money back now.",
     choices: [
@@ -111,6 +121,11 @@ window.MOMO_SCENARIOS = [
       number: "0550 441 228",
       script:
         "My line is having issues. Just send the money to my agent's number. I will collect it there.",
+      pressureLines: [
+        "The SMS is there. Send the GH¢200 to my agent now. He is waiting.",
+        "My number cannot receive it. Don't waste time. Send it to 0208 773 110.",
+        "If you delay, the agent will leave. Send it now.",
+      ],
     },
     prompt: "The sender now wants the money sent to a different number.",
     choices: [
@@ -149,6 +164,11 @@ window.MOMO_SCENARIOS = [
       number: "0597 220 184",
       script:
         "I am calling from customer care. To reverse the wrong transfer, confirm your wallet PIN and the code we just sent.",
+      pressureLines: [
+        "You saw our message. Confirm your PIN now or the wallet will stay locked.",
+        "I am still on the line. Read me the code. We cannot help you if you delay.",
+        "This is urgent. Give me the PIN and the code now.",
+      ],
     },
     prompt: "Someone claiming to be customer care wants your PIN to 'help' you.",
     choices: [
@@ -192,6 +212,10 @@ window.MOMO_SCENARIOS = [
       text: "Congrats! You won GH¢500 in the Independence promo. Reply with the 6-digit code sent to you to claim.",
     },
     call: null,
+    pressureLines: [
+      "You have seen the promo message. Reply with the 6-digit code now to claim GH¢500.",
+      "The code just arrived. Send it back before the prize expires.",
+    ],
     prompt: "A prize message asks you to send back a code that just arrived.",
     extraSms: {
       from: "Verify",
@@ -228,6 +252,10 @@ window.MOMO_SCENARIOS = [
     call: null,
     homeAlert:
       "You are at a MoMo kiosk. The agent says, 'Give me your phone. I will do the cash-out for you. The network is slow today.'",
+    pressureLines: [
+      "Give me the phone. The network is slow. I will do the cash-out for you.",
+      "Don't type it yourself. Hand it over now. People are waiting.",
+    ],
     prompt: "The agent wants to hold your phone and complete the transaction.",
     choices: [
       {
@@ -274,6 +302,10 @@ window.MOMO_SCENARIOS = [
       number: "0201 556 903",
       script:
         "I am from the network. A prompt is coming. Enter your PIN to stop your wallet from being blocked.",
+      pressureLines: [
+        "The prompt is on your screen. Enter your PIN now or the wallet will be blocked.",
+        "Don't cancel it. I am still on the line. Approve it now.",
+      ],
     },
     prompt: "A payment prompt is on the screen. You did not start this transfer.",
     choices: [
@@ -308,6 +340,10 @@ window.MOMO_SCENARIOS = [
       text: "URGENT: Your wallet will be blocked in 10 minutes. Dial *919*220# or call 0266301774 to keep it active.",
     },
     call: null,
+    pressureLines: [
+      "You have seen the urgent SMS. Dial the code now before the wallet is blocked.",
+      "Ten minutes is almost gone. Call the number or dial it now.",
+    ],
     prompt: "An urgent SMS says your wallet will be blocked unless you dial a code.",
     choices: [
       {
